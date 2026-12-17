@@ -1,0 +1,16 @@
+# Entradas e resultados da pesquisa
+*.pdf
+*.xlsx
+*.xls
+dados/*
+!dados/.gitkeep
+saida/
+resultados/
+exemplo_resultado/
+# Ambiente local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+.env
