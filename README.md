@@ -2,17 +2,60 @@
 
 Código de apoio ao TCC sobre indicadores de produção científica do GESAD. A interface em Streamlit recebe PDFs textuais do Currículo Lattes, extrai publicações e registros formais de software, aplica recortes temporais por pesquisador, consolida publicações por DOI e exporta planilhas para conferência e uso no Power BI. A classificação Qualis de **periódicos** e de **conferências/eventos** usa referências distintas.
 
+## Visão técnica
+
+| Tecnologia | Aplicação |
+| --- | --- |
+| Python | Regras de negócio e processamento de dados |
+| PyMuPDF | Leitura de PDFs textuais |
+| Streamlit | Interface de configuração, processamento e revisão |
+| Pandas | Leitura das tabelas de referência |
+| Openpyxl | Geração de planilhas Excel |
+| Power BI | Consumo das planilhas para análise de indicadores |
+| unittest | Testes automatizados das regras de processamento |
+
+```mermaid
+flowchart LR
+    A["PDFs textuais do Lattes"] --> B["Extração de registros"]
+    C["Recortes por pesquisador"] --> D["Filtragem temporal"]
+    B --> D
+    D --> E["Consolidação de publicações"]
+    F["Referências Qualis"] --> G["Classificação e revisão"]
+    E --> G
+    G --> H["Excel: publicações, autorias e classificações"]
+    H --> I["Power BI"]
+    B --> J["Registros de software"]
+    J --> H
+```
+
+O fluxo de dados separa a publicação consolidada das suas autorias, permitindo analisar produção por pesquisador sem duplicar publicações compartilhadas. Consulte [arquitetura e reprodutibilidade](docs/ARQUITETURA.md) para conhecer os módulos e limitações.
+
 ## Instalação e execução
 
 Requer Python 3.10 ou superior. Na pasta do projeto:
 
 ```bash
+git clone https://github.com/jofabio/extrator-lattes-gesad.git
+cd extrator-lattes-gesad
 python -m venv .venv
+```
+
+No Windows, ative o ambiente com `.venv\Scripts\activate`; no Linux/macOS, use `source .venv/bin/activate`. Depois execute:
+
+```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-No Windows, ative o ambiente com `.venv\Scripts\activate`; no Linux/macOS, use `source .venv/bin/activate`. Abra o endereço local exibido pelo Streamlit. Para verificar as rotinas sem currículos reais: `python -m unittest discover -s tests -v`.
+Abra o endereço local exibido pelo Streamlit.
+
+## Testes automatizados
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+A suíte cobre extração, recortes temporais, consolidação, classificação Qualis e exportação. Os testes utilizam dados de exemplo e não exigem currículos reais nem acesso ao CNPq. A aprovação da suíte não substitui a revisão dos dados do estudo.
 
 ## Entradas e filtros
 
